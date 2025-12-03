@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bar Sidney - Siempre Abierto, Siempre Contigo | Santander</title>
+    <meta name="description" content="El punto de encuentro clásico de Santander. Desayunos, cafés auténticos y ocio nocturno. Abierto de 6:00 AM a 4:00 AM. ¡Conéctate con nosotros en todas nuestras redes!">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            --color-primario: #111111; /* Negro Profundo para Header/Footer */
+            --color-secundario: #F8F8F8; /* Gris Muy Claro para Fondo */
+            --color-texto: #333333; /* Negro Estándar para Texto */
+            --color-resalte: #ffcc00; /* Amarillo/Oro (Único acento) */
+            --color-advertencia: #ff4500;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-secundario);
+            color: var(--color-texto); 
+            text-align: center;
+        }
+        .header {
+            background: var(--color-primario); 
+            color: white;
+            padding: 30px 0;
+            margin-bottom: 0; 
+        }
+        .header img {
+            max-width: 90%; /* Logo maximizado */
+            height: auto;
+            margin-top: 5px;
+            background-color: black; 
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+        /* BANDA VISUAL DE HORARIO */
+        .schedule-band {
+            background-color: #333333; 
+            color: #F8F8F8; 
+            padding: 15px 0;
+            font-weight: bold;
+            font-size: 1.5em;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        section {
+            padding: 30px 0;
+        }
+        /* Botones y CTA */
+        .cta-button {
+            display: inline-block;
+            background-color: var(--color-primario); 
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 8px;
+            margin: 10px 5px;
+            transition: all 0.3s ease-in-out;
+            border: none;
+            cursor: pointer;
+        }
+        .cta-button:hover {
+            background-color: #333333;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Testimonios */
+        .testimonials-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .testimonial-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            width: 45%; 
+            margin: 10px 0;
+            text-align: left;
+            border-left: 5px solid var(--color-resalte); 
+        }
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        .testimonial-card footer {
+            background: none;
+            padding: 0;
+            color: var(--color-primario);
+            font-weight: bold;
+            text-align: right;
+            margin-top: 5px;
+        }
+        .stars {
+            color: var(--color-resalte);
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        /* Oferta y Video (Estilos se mantienen) */
+        .offer-list {
+            list-style: none;
+            padding: 0;
+            text-align: center;
+        }
+        .offer-list li {
+            font-size: 1.1em;
+            margin: 10px 0;
+            padding: 5px 0;
+            border-bottom: 1px dashed #ccc;
+        }
+        .offer-list strong {
+            color: var(--color-advertencia);
+            font-weight: bold;
+        }
+        .video-container {
+            margin: 40px auto;
+            max-width: 600px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .video-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Contenido del Feed (Tamaño Flexible) */
+        .instagram-feed {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .insta-post {
+            background: white; 
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            width: 30%; 
+            min-width: 250px;
+            margin: 15px;
+            text-align: left;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .insta-image {
+            width: 100%; 
+            height: auto; /* Altura auto para que se vean flexibles */
+            object-fit: cover; 
+        }
+
+        footer {
+            padding: 20px 0;
+            background: var(--color-primario); 
+            color: white;
+            font-size: 0.9em;
+            margin-top: 30px;
+        }
+
+        /* Media Query para móvil */
+        @media (max-width: 600px) {
+            .cta-button { font-size: 1em; padding: 10px 15px; }
+            .testimonial-card { width: 90%; margin: 10px auto; }
+            #subscription-section input[type="email"] { width: 90%; margin: 10px 0; }
+            #subscription-section button { width: 90%; }
+            .insta-post { width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <img 
+            src="Feliz_Cumpleaños__2_-removebg-preview (1).png" 
+            alt="Café Sidney Bar Logo Clásico"
+            style="
+                max-width: 90%; /* Logo maximizado */
+                height: auto;
+                margin-top: 5px;
+                background-color: black; 
+                padding: 10px 20px;
+                border-radius: 5px;
+            "
+        >
+    </header>
+    
+    <div class="schedule-band">
+        ABIERTO HOY: ⏰ 6:00 AM — 4:00 AM ☕🍻
+    </div>
+
+
+    <div class="container">
+        
+        <section style="background-color: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+            <h2>¡Tu Café + Tapa por 3€! 🚀</h2>
+            <div id="promo-timer">
+                ¡Esta oferta termina en: <span id="countdown"></span>!
+            </div>
+            <p>Promoción exclusiva online: **Menciona esta página** al barista y llévate tu combo de desayuno a precio especial.</p>
+        </section>
+
+        <div class="video-container">
+            <video 
+                src="WhatsApp Video 2025-12-03 at 00.17.33.mp4" 
+                controls 
+                autoplay 
+                loop 
+                muted
+                playsinline
+                poster="_MG_9638.jpg"
+                alt="Video del dueño preparando café en el Bar Sidney."
+            >
+                Tu navegador no soporta el tag de video.
+            </video>
+        </div>
+        
+        <section style="background-color: white; padding: 40px 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+            <h2>Nuestra Oferta: Sabor y Claridad en el Precio</h2>
+            <p>Conoce los precios de referencia de nuestros productos estrella. ¡Valor claro y sin sorpresas!</p>
+            <ul class="offer-list">
+                <li><i class="fas fa-coffee"></i> Café Dromedario (Solo/con Leche): **1.30€ - 1.50€**</li>
+                <li><i class="fas fa-cookie-bite"></i> Bollería/Tostada: **1.50€ - 2.50€**</li>
+                <li><i class="fas fa-beer"></i> Caña/Vino con Pincho del Día: **2.50€ - 3.50€**</li>
+                <li><i class="fas fa-cocktail"></i> Combinados/Copas Nocturnas: **6.00€ - 8.00€**</li>
+            </ul>
+        </section>
+
+
+        <section style="padding: 40px 0;">
+            <h2>Nuestros Clientes Hablan: La Esencia de Sidney</h2>
+            <div class="testimonials-grid">
+                
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"El mejor café de Santander y el horario más amplio. Ideal para empezar el día bien temprano o para la última copa. ¡Mi sitio de siempre!"</p>
+                    <footer>— Laura M.</footer>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Excelente trato, tapas variadas y muy buen ambiente. Aunque está cerca de la uni, es un bar que mantiene la tradición y el buen hacer."</p>
+                    <footer>— David R.</footer>
+                </div>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>Descubre nuestros Momentos (¡Directo del Feed!)</h2>
+            <p>Desde el desayuno hasta la copa, somos el lugar ideal para cualquier hora.</p>
+            
+            <div class="instagram-feed">
+                
+                <div class="insta-post">
+                    <img src="_MG_9638.jpg" alt="Interior del bar mostrando la barra y asientos" class="insta-image">
+                    <div class="insta-caption">
+                        <strong>BAR SIDNEY</strong> <br>
+                        🌞 **¿Quién madruga en Santander? ¡Nosotros!** Empezamos el día a las **6:00 AM** para tu café y desayuno de campeón.
+                        <br><br>
+                        <span style="color: var(--color-primario);">#DesayunosSidney #CaféAuténtico</span>
+                    </div>
+                </div>
+
+                <div class="insta-post">
+                    <img src="_MG_9670.jpg" alt="Dos personas brindando con copas" class="insta-image">
+                    <div class="insta-caption">
+                        <strong>BAR SIDNEY</strong> <br>
+                        🍸 **¡Que la noche no pare!** Estamos contigo hasta la madrugada. Abrimos hasta las **4:00 AM**.
+                        <br><br>
+                        <span style="color: var(--color-primario);">#SidneySantander #OcioNocturno</span>
+                    </div>
+                </div>
+
+                <div class="insta-post">
+                    <img src="_MG_9640.jpg" alt="Detalle del tirador de Mahou Clásica" class="insta-image">
+                    <div class="insta-caption">
+                        <strong>BAR SIDNEY</strong> <br>
+                        ✨ El "Bar de Toda la Vida" en la Calle Universidad, 5. Si buscas un trato cercano y la experiencia auténtica, este es tu sitio.
+                        <br><br>
+                        <span style="color: var(--color-primario);">#Santander #BarDeTodaLaVida</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="social-group">
+            <h2>¡Síguenos y Localízanos!</h2>
+            <p>Conéctate con nosotros en tu plataforma favorita o encuentra la dirección.</p>
+            
+            <a href="https://www.instagram.com/barsidney_santander?igsh=dzFuM3R6bnUydHZ6&utm_source=qr" class="cta-button" target="_blank" style="background-color: #E4405F;">
+                <i class="fab fa-instagram"></i> Instagram
+            </a>
+            
+            <a href="https://www.tiktok.com/@barsidney" class="cta-button" target="_blank" style="background-color: #000000;">
+                <i class="fab fa-tiktok"></i> TikTok
+            </a>
+            
+            <a href="https://www.facebook.com/profile.php?id=61584586320879" class="cta-button" target="_blank" style="background-color: #1877F2;">
+                <i class="fab fa-facebook"></i> Facebook
+            </a>
+            
+            <a href="https://maps.google.com/?cid=15153579468104630243&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" class="cta-button" target="_blank" style="background-color: #4285F4;">
+                <i class="fab fa-google"></i> Google Maps
+            </a>
+        </section>
+
+        <section id="subscription-section">
+            <h2>¡Únete al Club Sidney VIP!</h2>
+            <p>Regístrate y sé el primero en recibir descuentos, invitaciones a eventos y nuestro programa de fidelización.</p>
+            <form id="subscription-form">
+                <input type="email" placeholder="Introduce tu Email aquí" required>
+                <button type="submit">¡Quiero ser VIP!</button>
+                <p id="form-message" style="margin-top: 15px; color: var(--color-primario); display: none;">✅ ¡Gracias por suscribirte! Revisa tu correo para confirmar tu membresía VIP.</p>
+            </form>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>📍 Calle Universidad, 5, 39005 Santander.</p>
+        <p>📧 Contacto: <a href="mailto:barsidney384@gmail.com" style="color: white; text-decoration: underline;">barsidney384@gmail.com</a></p>
+        <p>© 2025 Bar Sidney - Cafetería Sidney S.L. | **Siempre Abierto, Siempre Contigo.**</p>
+    </footer>
+
+    <script>
+        function startCountdown() {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            tomorrow.setHours(6, 0, 0, 0);
+
+            const countdownElement = document.getElementById('countdown');
+            const timer = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = tomorrow - now;
+
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                countdownElement.innerHTML = hours + "h " + minutes + "m " + seconds + "s ";
+
+                if (distance < 0) {
+                    clearInterval(timer);
+                    countdownElement.innerHTML = "¡Oferta Caducada! Vuelve mañana.";
+                    document.getElementById('promo-timer').style.backgroundColor = '#999';
+                }
+            }, 1000);
+        }
+
+        document.getElementById('subscription-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const emailInput = this.querySelector('input[type="email"]');
+            const messageElement = document.getElementById('form-message');
+            
+            if (emailInput.value) {
+                messageElement.style.display = 'block';
+                emailInput.value = '';
+                
+                setTimeout(() => {
+                     messageElement.style.display = 'none';
+                }, 5000);
+            }
+        });
+
+        startCountdown();
+    </script>
+
+</body>
+</html>
